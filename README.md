@@ -8,7 +8,7 @@ A serverless, event-driven synthetic monitoring pipeline built with **Python**, 
 flowchart LR
     CS[Cloud Scheduler\nDaily 09:00 IST] -->|OIDC Auth via\nLeast-Privilege SA| CR[Cloud Run Job\nPlaywright + Chromium]
     AR[Artifact Registry\nDocker Image] -.->|Pulls Image| CR
-    CR -->|Headless Scrape| WEB[(Target Website\https://toscrape.com)]
+    CR -->|Headless Scrape| WEB[(Target Website\nbooks.toscrape.com)]
     CR -->|Structured JSON Logs| CL[Cloud Logging\nINFO / ERROR]
 ```
 
@@ -38,7 +38,8 @@ chmod +x deploy.sh
 ```
 
 ## Troubleshooting & Lessons Learned
-1. **Subdomain Verification (`toscrape.com` vs `https://toscrape.com`):** Initial runs targeted the root landing domain, causing a `30000ms` locator timeout waiting for `article.product_pod`. Updating `TARGET_URL` to the catalog subdomain resolved the timeout.
+1. **Subdomain Verification (`toscrape.com` vs `books.toscrape.com`):**
+ Initial runs targeted the root landing domain, causing a `30000ms` locator timeout waiting for `article.product_pod`. Updating `TARGET_URL` to the catalog subdomain resolved the timeout.
 2. **Playwright Version Alignment:** Matched the Docker base image tag (`v1.62.0-noble`) to the local Python Playwright version to prevent browser binary mismatch errors.
 3. **Structured JSON Logging for Cloud Operations:** Formatted stdout logs with a `severity` field (`INFO` / `ERROR`) so Cloud Logging automatically parses log levels for metric-based alerts.
 4. **Memory Allocation for Headless Chromium:** Configured Cloud Run Job memory to `1Gi` (above the 512Mi default) to prevent Chromium out-of-memory crashes during page rendering.

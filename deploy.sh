@@ -48,7 +48,7 @@ gcloud run jobs add-iam-policy-binding "${JOB_NAME}" \
   --role="roles/run.invoker"
 
 echo "7. Scheduling daily automated execution via Cloud Scheduler (ACE Section 3)..."
-SCHEDULER_URI="https://${REGION}https://googleapis.com{PROJECT_ID}/jobs/${JOB_NAME}:run"
+SCHEDULER_URI="https://${REGION}-run.googleapis.com/apis/run.googleapis.com/v1/namespaces/${PROJECT_ID}/jobs/${JOB_NAME}:run"
 gcloud scheduler jobs create http "daily-price-check" \
   --location="${REGION}" \
   --schedule="0 9 * * *" \

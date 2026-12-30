@@ -1,6 +1,6 @@
 # Automated Website Health & Price Monitor (Playwright + Google Cloud Run)
 
-A serverless, event-driven synthetic monitoring pipeline built with **Python**, **Playwright**, **Docker**, **Google Cloud Run Jobs**, **Cloud Scheduler**, and **Cloud Logging**.
+A serverless, event-driven synthetic monitoring pipeline built with **Python**, **Playwright**, **Docker**, **Google Cloud Run Jobs**, **Cloud Scheduler**, and **Cloud Logging**. ![Playwright Monitor CI](https://github.com/ParamitaDharChaudhury/gcp-playwright-monitor/actions/workflows/ci.yml/badge.svg)
 
 ## Architecture
 
@@ -23,6 +23,8 @@ flowchart LR
 - `monitor.py` – Headless Chromium script that validates HTTP status and extracts target product title and price.
 - `Dockerfile` – Uses Microsoft's official `playwright/python` base image (`v1.62.0-noble`).
 - `deploy.sh` – End-to-end `gcloud` CLI automation script for API enablement, container build, IAM setup, and scheduling.
+- `test_monitor.py`
+- `.github/workflows/ci.yml`
 
 ## Local Testing
 ```bash
